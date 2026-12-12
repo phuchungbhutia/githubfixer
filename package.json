@@ -1,0 +1,19 @@
+{
+  "name": "githubfixer",
+  "version": "1.0.0",
+  "description": "Agent skill: audit, repair, document, and publish any code repository end-to-end - fresh-clone-verified.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuchungbhutia/githubfixer.git"
+  },
+  "author": "phuchungbhutia <https://github.com/phuchungbhutia>"
+}
