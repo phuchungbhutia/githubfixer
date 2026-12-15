@@ -1,6 +1,6 @@
 ---
 name: githubfixer
-description: Audit, repair, document, and publish a code repository end-to-end: diagnose why a repo does not build from a fresh clone, fix build blockers, write a comprehensive templated README.md (overview, badges, TOC, features, file tree, deployment workflow, scripts, commit commands, tutorials, resources, stats, contributing, license, contact, acknowledgments), write a troubleshoot.md capturing every production problem and its fix, add repo hygiene (LICENSE, .gitignore, CI lint, optional on-demand render/build workflows), optionally vendor agent skills into skills/, then verify with a real fresh-clone build and publish via gh (create repo, push, trigger CI, verify artifacts). Use when the user says "fix my repo", "make a GitHub repo for this", "write the README / repo docs", "this won't build from a fresh clone", "professionalize this project", "add troubleshooting docs", or pastes the comprehensive README meta-prompt template.
+description: Audit, repair, document, and publish a code repository end-to-end: diagnose why a repo does not build from a fresh clone, fix build blockers, write a comprehensive templated README.md (overview, badges, TOC, features, file tree, deployment workflow, scripts, commit commands, tutorials, resources, stats, contributing, license, contact, acknowledgments), write a troubleshoot.md capturing every production problem and its fix, maintain a CHANGELOG.md update log, add repo hygiene (LICENSE, .gitignore, CI lint, optional on-demand render/build workflows), optionally vendor agent skills into skills/, then verify with a real fresh-clone build and publish via gh (create repo, push, trigger CI, verify artifacts). Use when the user says "fix my repo", "make a GitHub repo for this", "write the README / repo docs", "this won't build from a fresh clone", "professionalize this project", "add troubleshooting docs", or pastes the comprehensive README meta-prompt template.
 ---
 
 # GitHubFixer — repo audit, repair, docs, and publish
@@ -101,6 +101,7 @@ Create `troubleshoot.md` at repo root using `references/TROUBLESHOOT-TEMPLATE.md
 - **.gitignore**: `node_modules`, build outputs, caches (`.remotion-tmp/`, `__pycache__/`, `*.pyc`), logs, `.env`; keep intentional assets tracked.
 - **Manifest metadata**: real `description`, `license`, `repository.url`, `author`, `private: false` for public repos.
 - **CI lint workflow** `.github/workflows/lint.yml`: checkout → setup node (cache: npm) → `npm ci` → `npm run lint` (or ecosystem equivalent). This makes the README CI badge real. Watch the first run to green.
+- **CHANGELOG.md (update log)**: create and maintain a [Keep a Changelog](https://keepachangelog.com/) file at repo root — `## [Unreleased]` on top, then dated version sections with Added/Changed/Fixed bullets. Seed it from `git log` when adopting an existing repo (one entry per meaningful commit, grouped by date). Update it **in the same commit** as every user-facing change — never let [Unreleased] lag the code. Where a CI/content check exists, assert the file and its Unreleased heading (pattern: `scripts/ci_check.py` in phuchungbhutia/monk-reel).
 - **Optional on-demand workflow** `.github/workflows/render-reel.yml` (`workflow_dispatch` with inputs: target, quality selector) for expensive artifacts: render in CI, upload MP4/report as artifacts (retention 14d), `if-no-files-found: warn` + `always()` on upload so failed QA still yields its report. Parameterize size expectations via env (Phase 2.4). Prove it with real dispatched runs and downloaded artifacts — see Phase 8.
 
 ## Phase 6 — Vendor agent skills (optional, when the project was built with skills)
@@ -142,7 +143,7 @@ gh run list --limit 3                           # CI on the push must go green
 
 ## Phase 9 — Final report
 
-Summarize for the user: repo URL; what was added (README/troubleshoot/LICENSE/CI/skills/workflows); blockers found by the fresh-clone test and their fixes; deliberate choices (license, visibility, exclusions — e.g. large renders stay out of git, or attach as Release assets); caveats (untested paths, Windows-only helpers, internet-dependent steps); suggested next steps (topics/social preview, Release with final artifacts).
+Summarize for the user: repo URL; what was added (README/troubleshoot/CHANGELOG/LICENSE/CI/skills/workflows); blockers found by the fresh-clone test and their fixes; deliberate choices (license, visibility, exclusions — e.g. large renders stay out of git, or attach as Release assets); caveats (untested paths, Windows-only helpers, internet-dependent steps); suggested next steps (topics/social preview, Release with final artifacts).
 
 ## Worked example (reel-project, 2026-12-10)
 
@@ -159,5 +160,6 @@ Summarize for the user: repo URL; what was added (README/troubleshoot/LICENSE/CI
 - [ ] No generated file hand-edited (regenerate via its script)
 - [ ] Staged size audit before commit; no secrets; `gh` active account correct
 - [ ] Badges resolve (CI badge only with a workflow; shields for a repo that doesn't exist yet 404)
+- [ ] CHANGELOG.md updated in the same commit as the change (the [Unreleased] section is never stale)
 - [ ] README commands copied from real manifests; tree matches committed tree
 - [ ] Untested paths labeled untested in the report

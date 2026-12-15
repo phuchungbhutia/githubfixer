@@ -18,6 +18,7 @@ const requiredFiles = [
   "README.md",
   "LICENSE",
   "troubleshoot.md",
+  "CHANGELOG.md",
   "package.json",
   "scripts/lint.mjs",
   ".github/workflows/lint.yml",
@@ -84,6 +85,11 @@ const license = read("LICENSE");
 check(license.startsWith("MIT License"), "LICENSE: must start with 'MIT License'");
 check(license.includes('PROVIDED "AS IS"'), 'LICENSE: missing standard PROVIDED "AS IS" clause');
 check(!license.includes("PROVDID"), "LICENSE: contains typo PROVDID");
+
+// 5b. CHANGELOG.md update-log convention (Keep a Changelog, Unreleased on top)
+const changelog = read("CHANGELOG.md");
+check(changelog.includes("## [Unreleased]"), "CHANGELOG.md: missing '## [Unreleased]' heading");
+check(/## \[\d+\.\d+\.\d+\]/.test(changelog), "CHANGELOG.md: missing any dated version section");
 
 // 6. troubleshoot.md footer convention
 const trouble = read("troubleshoot.md");

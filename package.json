@@ -1,6 +1,6 @@
 {
   "name": "githubfixer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Agent skill: audit, repair, document, and publish any code repository end-to-end - fresh-clone-verified.",
   "license": "MIT",
   "private": false,
